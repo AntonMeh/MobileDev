@@ -130,7 +130,7 @@ fun MainSubScreen2(
             modifier = Modifier.padding(bottom = 12.dp)
         )
         Text(
-            text = "Це довільна розмітка другого підекрана (Jetpack Navigation 3).",
+            text = "Це довільна розмітка другого підекрана",
             fontSize = 16.sp,
             modifier = Modifier.padding(bottom = 24.dp)
         )
@@ -173,7 +173,7 @@ fun MainSubScreen3(
             modifier = Modifier.padding(bottom = 12.dp)
         )
         Text(
-            text = "Ви успішно здійснили два переходи за допомогою Navigation 3! Натисніть кнопку нижче або системний жест «Назад».",
+            text = "Ви успішно здійснили два перехід! Натисніть кнопку нижче або системний жест «Назад».",
             fontSize = 16.sp,
             modifier = Modifier.padding(bottom = 24.dp)
         )
