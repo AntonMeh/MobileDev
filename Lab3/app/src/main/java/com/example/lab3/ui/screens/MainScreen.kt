@@ -25,8 +25,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
+import kotlinx.serialization.Serializable
 import com.example.lab3.AppViewModel
 import com.example.lab3.model.Actor
 import com.example.lab3.model.Director
@@ -37,12 +39,24 @@ import com.example.lab3.ui.components.DirectorCard
 import com.example.lab3.ui.components.HorizontalActorList
 import com.example.lab3.ui.components.MovieCard
 
-sealed interface MainSubRoute {
+@Serializable
+sealed interface MainSubRoute : NavKey {
+    @Serializable
     data object SubScreen1 : MainSubRoute
+
+    @Serializable
     data object SubScreen2 : MainSubRoute
+
+    @Serializable
     data object SubScreen3 : MainSubRoute
+
+    @Serializable
     data class DirectorDetails(val director: Director) : MainSubRoute
+
+    @Serializable
     data class ActorDetails(val actor: Actor) : MainSubRoute
+
+    @Serializable
     data class MovieDetails(val movie: Movie) : MainSubRoute
 }
 
