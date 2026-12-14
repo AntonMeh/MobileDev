@@ -12,8 +12,6 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -35,34 +33,30 @@ fun MainScreen(
     modifier: Modifier = Modifier,
     appViewModel: AppViewModel = viewModel()
 ) {
-    val backStack = remember { mutableStateListOf<MainSubRoute>(MainSubRoute.SubScreen1) }
+    val backStack by appViewModel.homeBackStack.collectAsStateWithLifecycle()
 
     NavDisplay(
         backStack = backStack,
         modifier = modifier,
-        onBack = {
-            if (backStack.size > 1) {
-                backStack.removeLastOrNull()
-            }
-        },
+        onBack = { appViewModel.navigateBack() },
         entryProvider = entryProvider {
             entry<MainSubRoute.SubScreen1> {
                 MainSubScreen1(
                     appViewModel = appViewModel,
-                    onNavigateToSecond = { backStack.add(MainSubRoute.SubScreen2) }
+                    onNavigateToSecond = { appViewModel.navigateTo(MainSubRoute.SubScreen2) }
                 )
             }
 
             entry<MainSubRoute.SubScreen2> {
                 MainSubScreen2(
-                    onNavigateToThird = { backStack.add(MainSubRoute.SubScreen3) },
-                    onBack = { backStack.removeLastOrNull() }
+                    onNavigateToThird = { appViewModel.navigateTo(MainSubRoute.SubScreen3) },
+                    onBack = { appViewModel.navigateBack() }
                 )
             }
 
             entry<MainSubRoute.SubScreen3> {
                 MainSubScreen3(
-                    onBack = { backStack.removeLastOrNull() }
+                    onBack = { appViewModel.navigateBack() }
                 )
             }
         }

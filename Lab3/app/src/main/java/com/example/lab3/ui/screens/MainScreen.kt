@@ -43,19 +43,14 @@ import com.example.lab3.ui.components.MovieCard
 sealed interface MainSubRoute : NavKey {
     @Serializable
     data object SubScreen1 : MainSubRoute
-
     @Serializable
     data object SubScreen2 : MainSubRoute
-
     @Serializable
     data object SubScreen3 : MainSubRoute
-
     @Serializable
     data class DirectorDetails(val director: Director) : MainSubRoute
-
     @Serializable
     data class ActorDetails(val actor: Actor) : MainSubRoute
-
     @Serializable
     data class MovieDetails(val movie: Movie) : MainSubRoute
 }

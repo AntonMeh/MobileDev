@@ -18,20 +18,6 @@ class AppRepositoryImpl(
     private val appDao: AppDao
 ) : AppRepository {
 
-    private var isInitialCheckDone = false
-
-    private suspend fun populateInitialDataIfEmpty() {
-        if (isInitialCheckDone) return
-        isInitialCheckDone = true
-
-        if (appDao.getDirectors().isEmpty() &&
-            appDao.getActors().isEmpty() &&
-            appDao.getMoviesWithDetails().isEmpty()
-        ) {
-            insertDefaultRecords()
-        }
-    }
-
     private suspend fun insertDefaultRecords() {
         val directorIds = appDao.insertAllDirectors(
             listOf(
@@ -93,8 +79,6 @@ class AppRepositoryImpl(
     }
 
     override suspend fun getAllDataFromDb(): List<MyListable> {
-        populateInitialDataIfEmpty()
-
         val directors = appDao.getDirectors().map { it.toDomain() }
         val actors = appDao.getActors().map { it.toDomain() }
         val movies = appDao.getMoviesWithDetails().map { it.toDomain() }

@@ -231,7 +231,7 @@ fun MainSubScreen1(
                         Text("Очистити БД", color = MaterialTheme.colorScheme.error)
                     }
                     TextButton(onClick = onNavigateToSecond) {
-                        Text("Підекран 2 ->")
+                        Text("Підекран 2")
                     }
                 }
             }
